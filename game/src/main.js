@@ -151,7 +151,7 @@ function applyShot(name) {
     const crab = spawnCreature(state, 'crab', camp.x + 220, camp.y + 60);
     crab.hp = 21;
     p.throw = { x: p.x + 60, y: p.y + 20, angle: 0.4, dist: 120 };
-    state.floaters.push({ text: '-34 CRIT', x: crab.x, y: crab.y - 52, t: 0.9, color: '#ffd23e', big: true });
+    state.floaters.push({ text: '-34 CRIT', x: crab.x, y: crab.y - 72, t: 0.9, color: '#ffd23e', big: true });
     state.pickups.push({ key: 'crabmeat', n: 1, x: crab.x + 20, y: crab.y + 10 });
     state.pickups.push({ key: 'shellplate', n: 1, x: crab.x - 16, y: crab.y + 14 });
     const trap = { type: 'trap', x: camp.x + 200, y: camp.y + 160, hp: 80, maxHp: 80, fire: 0, cool: 0, yield: 2 };

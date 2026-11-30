@@ -6,8 +6,8 @@
 // The Glow-Kelp dilemma is explicit: the same kelp icon marks Fuel, Stew
 // and Ward in the Build/Craft Dock.
 
-import { RESOURCES, STRUCTURES, BUILD_ORDER, CRAFT, clamp } from './config.js';
-import { costText } from './structures.js';
+import { RESOURCES, STRUCTURES, CRAFT, clamp } from './config.js';
+import { costText, BUILD_ORDER } from './structures.js';
 
 const HOTBAR = ['driftwood', 'saltshard', 'glowkelp', 'shellplate', 'crabmeat', 'stew', 'torch'];
 
@@ -109,8 +109,6 @@ function drawAstrolabe(c, clock, x, y, r) {
   c.fillStyle = '#f4ead2';
   c.font = 'bold 13px sans-serif'; c.textAlign = 'center';
   c.fillText(`DAY ${clock.day}`, 0, r + 16);
-  c.font = 'bold 12px sans-serif';
-  c.fillText(clock.phase, 0, r + 32);
   c.restore();
 }
 
@@ -147,9 +145,9 @@ export function drawHUD(c, state) {
   c.textAlign = 'left';
   // Top-right astrolabe + weather.
   drawAstrolabe(c, clock, W - 70, 64, 52);
-  panel(c, W - 218, 128, 204, 30);
+  panel(c, W - 218, 158, 204, 30);
   c.fillStyle = '#f4ead2'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center';
-  c.fillText(`${clock.phase}  •  ${clock.weather}`, W - 116, 148);
+  c.fillText(`${clock.phase}  •  ${clock.weather}`, W - 116, 178);
   // Bottom hotbar (7 slots).
   const slot = 58, gap = 6;
   const bw = HOTBAR.length * slot + (HOTBAR.length - 1) * gap;
